@@ -1,0 +1,26 @@
+image_width: 1920
+image_height: 1536
+camera_name: dummy_video_device_(0x0066)
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [973.00175,   0.     , 958.23672,
+           0.     , 972.60008, 764.18485,
+           0.     ,   0.     ,   1.     ]
+distortion_model: rational_polynomial
+distortion_coefficients:
+  rows: 1
+  cols: 8
+  data: [0.702185, 0.037086, 0.000033, 0.000162, -0.001347, 1.099376, 0.198917, -0.002921]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1., 0., 0.,
+         0., 1., 0.,
+         0., 0., 1.]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [569.86261,   0.     , 957.92668,   0.     ,
+           0.     , 716.2782 , 761.03662,   0.     ,
+           0.     ,   0.     ,   1.     ,   0.     ]

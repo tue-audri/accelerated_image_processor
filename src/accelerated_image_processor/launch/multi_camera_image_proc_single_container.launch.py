@@ -9,12 +9,12 @@ import os
 
         
 camera_configs = [
-    # {"name": "front_middle", "namespace": "/sensing/camera/", "path": 'config/camera_front_middle.yaml'},
-    # {"name": "front_left", "namespace": "/sensing/camera/", "path": "config/camera_front_left.yaml"},
-    # {"name": "front_right", "namespace": "/sensing/camera/", "path": "config/camera_front_right.yaml"},
-    # {"name": "rear_middle", "namespace": "/sensing/camera/", "path": "config/camera_rear_middle.yaml"},
-    {"name": "rear_right", "namespace": "/sensing/camera/", "path": "config/camera_rear_right.yaml"},
-    # {"name": "rear_left", "namespace": "/sensing/camera/", "path": "config/camera_rear_left.yaml"},
+    # {"name": "front_middle", "namespace": "/sensing/camera/", "path": 'config/camera_front_middle/camera_front_middle.yaml'},
+    # {"name": "front_left", "namespace": "/sensing/camera/", "path": "config/camera_front_left/camera_front_left.yaml"},
+    # {"name": "front_right", "namespace": "/sensing/camera/", "path": "config/camera_front_right/camera_front_right.yaml"},
+    # {"name": "rear_middle", "namespace": "/sensing/camera/", "path": "config/camera_rear_middle/camera_rear_middle.yaml"},
+    {"name": "rear_right", "namespace": "/sensing/camera/", "path": "config/camera_rear_right/camera_rear_right.yaml"},
+    # {"name": "rear_left", "namespace": "/sensing/camera/", "path": "config/camera_rear_left/camera_rear_left.yaml"},
 
 ]
 def generate_launch_description():

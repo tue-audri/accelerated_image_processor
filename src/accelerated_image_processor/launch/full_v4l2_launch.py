@@ -66,17 +66,18 @@ def launch_setup(context, *args, **kwargs):
                 ),
             ],
             parameters=[
-                load_composable_node_param("v4l2_camera_param_path"),
                 {
                     "camera_info_url": LaunchConfiguration("camera_info_url"),
                     "use_sensor_data_qos": LaunchConfiguration("use_sensor_data_qos"),
                     "publish_rate": LaunchConfiguration("publish_rate"),
+                    "use_v4l2_buffer_timestamps": LaunchConfiguration("use_v4l2_buffer_timestamps"),
                     "use_image_transport": LaunchConfiguration("use_image_transport"),
-                },
-            ],
+                    "hardware_id": LaunchConfiguration("camera_name"),
+                    "video_device" : "/dev/video105",
+                }],
             extra_arguments=[{"use_intra_process_comms": LaunchConfiguration("use_intra_process")}],
     )]
-    if LaunchConfigurationEquals("use_image_transport", "False")._predicate_func(context):
+    if LaunchConfigurationEquals("use_image_transport", "True")._predicate_func(context):
         composable_nodes.append(ComposableNode(
         package="gpu_imgproc",
         plugin="GpuImgProc",
@@ -195,17 +196,17 @@ def generate_launch_description():
     add_launch_arg('container', '',
                    description='container name to load composable nodes into it. '
                    'If it is not specified, a new container will be created')
-    add_launch_arg('image_topic',
+    add_launch_arg('image_topic',"image_raw",
                    description='image raw topic name to be published')
-    add_launch_arg('camera_name',
+    add_launch_arg('camera_name','front_camera',
                    description='prefix to be added to the head of topic name')
     add_launch_arg('v4l2_camera_namespace', '/sensing/camera',
                    description='namespace in which the nodes launched')
-    add_launch_arg('v4l2_camera_param_path',
+    add_launch_arg('v4l2_camera_param_path','/home/carpc/Software/Test_builds/calibration_data/front/calibrationdata/ost.yaml',
                    description='path to the yaml file that contains parameters for v4l2_camera node')
-    add_launch_arg('camera_info_url',
+    add_launch_arg('camera_info_url',"file:///home/carpc/Software/Test_builds/calibration_data/front/ost.yaml",
                    description='url to the yaml file that contains camera\'s intrinsic paramters')
-    add_launch_arg('use_intra_process', 'False',
+    add_launch_arg('use_intra_process', 'True',
                    description='flag to use ROS2 intra process')
     add_launch_arg('use_sensor_data_qos', 'False',
                    description='flag to use sensor data QoS. '
@@ -215,12 +216,28 @@ def generate_launch_description():
                    description='publish frame number per second. value <= 0 means no limitation on publish rate')
     add_launch_arg('rect_impl', "npp",
                    description='rectification implementation. possible values: npp, opencv_cpu, opencv_gpu')
-    add_launch_arg('use_opencv_map_init', 'True',
+    add_launch_arg('use_opencv_map_init', 'False',
                    description='flag to use opencv map initialization. uses npp map initialization if false')
     add_launch_arg('use_image_transport', 'True',
                    description='whether to use image transport or not')
     add_launch_arg('alpha', '0.0',
                    description='')
+    
+    add_launch_arg('video_device', '/dev/video105',
+                   description='whether to use image transport or not')
+    
+    add_launch_arg('output_encoding', 'rgb8',
+                   description='whether to use image transport or not')
+    
+    add_launch_arg('camera_frame_id', 'front_middle_camera',
+                   description='whether to use image transport or not')
+    
+    add_launch_arg('use_v4l2_buffer_timestamps', 'false',
+                   description='flag to use v4l2 buffer timestamps. '
+                   'If true, the image timestamps will be applied from the v4l2 buffer, '
+                   'otherwise, will be the system time when the buffer is read')
+
+   
 
     return LaunchDescription(
         [

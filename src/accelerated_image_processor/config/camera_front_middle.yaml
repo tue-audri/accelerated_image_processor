@@ -1,0 +1,12 @@
+/**:
+  ros__parameters:
+    video_device: "/dev/video101"
+    output_encoding: "rgb8"
+    image_size: [1920, 1536]
+    camera_info_url: "file:///home/carpc/Software/test_builds/calibration_data/front/ost.yaml"
+    use_sensor_data_qos: False
+    publish_rate: -1.0
+    use_v4l2_buffer_timestamps: False
+    use_image_transport: True
+    
+    camera_frame_id: "front_middle_camera_optical_link"
